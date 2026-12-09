@@ -217,6 +217,7 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 .yw.big{background:linear-gradient(180deg,#ffe28a,#e6a300);color:#3a2a00}.yw.big b{color:#3a2a00}
 .wsheet .yq{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #e6dcc3;border-radius:10px;padding:7px 10px;margin:5px 0;font-size:14px;font-weight:700;color:#0c2f31}
 .wsheet .yq b{direction:ltr;color:#8a6d1c;font-size:16px}
+.ytn{display:flex;justify-content:center;gap:7px;margin-bottom:6px}.ytn img,.ytn em{width:40px;height:40px;border-radius:10px;object-fit:cover;border:1.5px solid #ffe08a;flex:none;background:linear-gradient(135deg,#fff3b8,#e2b53a);font-style:normal;font-size:20px;line-height:37px;text-align:center}
 .wwin{margin-top:6px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:12px;padding:5px 12px;font-size:13px;font-weight:800;color:#fff;max-width:96%}
 .wwin img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1.5px solid #ffe08a;flex:none}
 .wwin b{direction:ltr;display:inline-block;color:#ffe08a;font-size:15px}
@@ -573,7 +574,8 @@ function lInner(){var L=D.lottery,d=LS.d,cur=esc(D.store.currency||''),n=d?d.cou
   h+='</div>'}
  else{
   h+='<div class="yh"><h2>اليانصيب</h2><p>اشترِ بـ '+L.per+' '+cur+' واحصل على كود السحب</p></div><div class="yr">'+(d?lPad(n):'-----').split('').map(function(c){return '<i>'+c+'</i>'}).join('')+'</div><div class="ycap">عدد الساحبين حتى الآن</div><div class="ybar"><b style="width:'+Math.min(100,Math.round(n/Math.max(1,tg)*100))+'%"></b></div><div class="ycap s">السحب عند اكتمال '+tg+' كود</div>'}
- return h+'<div class="st"><span>اضغط لمعرفة الجوائز والتفاصيل</span></div>'}
+ var ps=(L.prizes||[]).slice(0,5),pt='';for(var q=0;q<ps.length;q++)pt+=(ps[q].i?'<img src="'+ps[q].i+'" alt="">':'<em>🎁</em>');
+ return h+'<div class="st">'+(pt?'<div class="ytn">'+pt+'</div>':'')+'<span>اضغط لمعرفة الجوائز والتفاصيل</span></div>'}
 function lSlide(){if(!LS.t){LS.t=setInterval(lFetch,60000);setInterval(dTick,1000);lFetch()}return '<div class="sl yl" data-lot="1">'+lInner()+'</div>'}
 function lPaint(){var e=document.querySelector('.yl');if(e)e.innerHTML=lInner()}
 function dOn(){return !!(lOn()&&D.lottery.daily&&D.lottery.daily.length)}
