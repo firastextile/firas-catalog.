@@ -573,7 +573,7 @@ function lInner(){var L=D.lottery,d=LS.d,cur=esc(D.store.currency||''),n=d?d.cou
   for(var i=0;i<f.length;i++)h+='<div class="yw'+(f[i].big?' big':'')+'"><span>'+(f[i].big?'🏆 ':'🎁 ')+esc(f[i].t)+'</span><b>'+esc(f[i].c)+'</b></div>';
   h+='</div>'}
  else{
-  h+='<div class="yh"><h2>اليانصيب</h2><p>اشترِ بـ '+L.per+' '+cur+' واحصل على كود السحب</p></div><div class="yr">'+(d?lPad(n):'-----').split('').map(function(c){return '<i>'+c+'</i>'}).join('')+'</div><div class="ycap">عدد الساحبين حتى الآن</div><div class="ybar"><b style="width:'+Math.min(100,Math.round(n/Math.max(1,tg)*100))+'%"></b></div><div class="ycap s">السحب عند اكتمال '+tg+' كود</div>'}
+  h+='<div class="yh"><h2>اليانصيب</h2><p>اشترِ بـ '+L.per+' '+cur+' واحصل على كود السحب</p></div><div class="yr">'+(d?lPad(n):'-----').split('').map(function(c){return '<i>'+c+'</i>'}).join('')+'</div><div class="ycap">عدد الساحبين حتى الآن</div><div class="ybar"><b style="width:'+Math.min(100,Math.round(n/Math.max(1,tg)*100))+'%"></b></div><div class="ycap s">🎁 يتم السحب عند اكتمال '+tg+' بطاقة</div>'}
  var ps=(L.prizes||[]).slice(0,5),pt='';for(var q=0;q<ps.length;q++)pt+=(ps[q].i?'<img src="'+ps[q].i+'" alt="">':'<em>🎁</em>');
  return h+'<div class="st">'+(pt?'<div class="ytn">'+pt+'</div>':'')+'<span>اضغط لمعرفة الجوائز والتفاصيل</span></div>'}
 function lSlide(){if(!LS.t){LS.t=setInterval(lFetch,60000);setInterval(dTick,1000);lFetch()}return '<div class="sl yl" data-lot="1">'+lInner()+'</div>'}
@@ -600,7 +600,7 @@ function lOpen(){if(!lOn())return;lFetch();var L=D.lottery,d=LS.d,cur=esc(D.stor
  h+='<p>كل <b>'+L.per+' '+cur+'</b> من مشترياتك = كود سحب. تستلم كودك من المتجر عند الشراء.</p>';
  h+='<p>الساحبون حتى الآن: <b>'+(d?d.count:'...')+' / '+L.target+'</b></p>';
  if(L.daily&&L.daily.length)h+='<p>🎡 سحب يومي على الدولاب الساعة 9 مساءً، وجوائزه:</p>'+pList(L.daily);
- h+='<p>🏆 السحب الأخير يبدأ تلقائياً عند اكتمال '+L.target+' كود، وتُنشر النتائج هنا. الجوائز:</p>'+pList(L.prizes);
+ h+='<p>🏆 يتم السحب الأخير تلقائياً عند اكتمال '+L.target+' بطاقة، وتُنشر النتائج هنا. الجوائز:</p>'+pList(L.prizes);
  if(d&&d.drawn){h+='<p><b>نتائج السحب الأخير</b></p>';(d.final||[]).slice().sort(function(a,b){return (b.big?1:0)-(a.big?1:0)}).forEach(function(x){h+='<div class="yq'+(x.big?' big':'')+'"><span>'+(x.big?'🏆 ':'🎁 ')+esc(x.t)+'</span><b>'+esc(x.c)+'</b></div>'})}
  if(d&&d.daily&&d.daily.length){h+='<p><b>فائزو الدولاب اليومي</b></p>';d.daily.slice(0,10).forEach(function(x){h+='<div class="yq"><span>'+esc(x.d)+' — '+esc(x.t)+'</span><b>'+esc(x.c)+'</b></div>'})}
  h+='<p style="font-size:12px;color:#6b7a76">تحقق من كودك في القائمة، وللاستلام تواصل مع المتجر.</p>';
