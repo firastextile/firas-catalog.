@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>الكتالوج</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -609,6 +614,27 @@ function wClose(){$('wov').className=''}
 $('wov').addEventListener('click',function(e){var t=e.target;if(t===$('wov')||(t.closest&&t.closest('#wx')))wClose()});
 
 }).catch(function(){document.getElementById("grid").innerHTML="<div class=\"empty\" style=\"grid-column:1/-1\">تعذر تحميل الكتالوج، حاول لاحقاً</div>"});
+</script>
+<script>
+(function(){
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+var standalone=false;try{standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){}
+if(standalone)return;
+var KEY='fx_inst_hide';try{if(localStorage.getItem(KEY)==='1')return}catch(e){}
+var dp=null,bar=null;
+function mk(msg,btn,fn){
+ if(bar)return;bar=document.createElement('div');
+ bar.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#0b3d36;color:#fff;border:2px solid #f2c14e;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;font:700 13px Cairo,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)';
+ var t=document.createElement('div');t.style.cssText='flex:1;line-height:1.5';t.textContent=msg;bar.appendChild(t);
+ if(btn){var b=document.createElement('button');b.textContent=btn;b.style.cssText='background:#f2c14e;color:#2a1a00;border:0;border-radius:10px;padding:9px 14px;font:800 13px Cairo,sans-serif';b.onclick=fn;bar.appendChild(b)}
+ var x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','close');x.style.cssText='background:none;border:0;color:#fff;font-size:18px;padding:4px 6px';
+ x.onclick=function(){try{localStorage.setItem(KEY,'1')}catch(e){}bar.remove();bar=null};bar.appendChild(x);document.body.appendChild(bar)}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;
+ mk('ثبّت المتجر كتطبيق على هاتفك','ثبّت التطبيق',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;if(bar){bar.remove();bar=null}})})});
+window.addEventListener('appinstalled',function(){if(bar){bar.remove();bar=null}});
+var ua=navigator.userAgent||'';
+if(/iPhone|iPad|iPod/.test(ua)&&!/CriOS|FxiOS/.test(ua)){setTimeout(function(){mk('لتثبيت المتجر: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»',null,null)},4000)}
+})();
 </script>
 </body>
 </html>
