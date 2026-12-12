@@ -251,6 +251,12 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 .wrapw canvas{width:100%;height:auto;display:block;transition:transform 5.6s cubic-bezier(.12,.72,.08,1)}
 .wptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #c0392b;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));z-index:2}
 .wsm{font-size:12px;color:#6a7f7d}
+.stbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(0,0,0,.1);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;color:#333;cursor:pointer;white-space:nowrap}
+.stbtn i{width:10px;height:10px;border-radius:50%;display:block;background:#999}
+.stbtn.open i{background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.25)}.stbtn.break i{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}.stbtn.closed i{background:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.25)}
+#stsheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:none;align-items:center;justify-content:center;padding:18px}
+#stsheet.on{display:flex}#stsheet .stc{background:#fff;border-radius:18px;max-width:340px;width:100%;overflow:hidden;text-align:center;padding-bottom:14px}
+#stsheet img{width:100%;display:block;max-height:60vh;object-fit:cover}#stsheet h3{margin:12px 10px 4px;font-size:20px}#stsheet p{margin:2px 10px;color:#555;font-size:14px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:rgba(6,42,44,.95);color:var(--gold2);padding:9px 18px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 
@@ -258,7 +264,7 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 </head>
 <body>
 
-<div class="hdrw"><div class="hdr"><img id="logo" class="logo" alt="" style="visibility:hidden"><h1 id="sname"></h1><button id="hsrch" class="ibtn" aria-label="بحث"><span id="srchic"></span></button><button id="hcart" class="ibtn" aria-label="السلة"><span id="cartic"></span><b class="badge"></b></button></div>
+<div class="hdrw"><div class="hdr"><img id="logo" class="logo" alt="" style="visibility:hidden"><h1 id="sname"></h1><button id="stbtn" class="stbtn" style="display:none" aria-label="حالة المتجر"><i></i><span></span></button><button id="hsrch" class="ibtn" aria-label="بحث"><span id="srchic"></span></button><button id="hcart" class="ibtn" aria-label="السلة"><span id="cartic"></span><b class="badge"></b></button></div>
 <div id="sbarw" class="sbarw"><div class="sbar"><input id="q" type="search" placeholder="ابحث عن صنف..."></div></div></div>
 <div class="wrap">
 <div id="bansec" class="sec" style="margin-top:4px;display:none"><div class="ban"><div id="bs" class="bs"></div></div><div id="dots" class="tsq"></div></div>
@@ -562,6 +568,17 @@ $('lines').addEventListener('click',function(e){var t=e.target,k;
 $('send').addEventListener('click',function(){if(!cart.length)return;hit('order');var u=buildOrderUrl();setTimeout(function(){window.location.href=u},300)});
 $('clear').addEventListener('click',function(){if(confirm('تفريغ السلة؟')){cart=[];saveCart();renderCart()}});
 $('sname').textContent=D.store.name;if(D.store.logo){$('logo').src=D.store.logo;$('logo').style.visibility='visible'}
+/* ---- store status (open / break / closed) ---- */
+var STX={open:'مفتوح الآن',break:'استراحة',closed:'مغلق الآن'};
+function stMin(x){var a=String(x||'0:0').split(':');return (+a[0]||0)*60+(+a[1]||0)}
+function stSched(S,t){var d=new Date(t+S.tz*60000),day=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes(),h=S.hours;if(!h)return null;if((h.off||[]).indexOf(day)>=0)return 'closed';var o=stMin(h.open),c=stMin(h.close);if(o===c)return 'open';return o<c?((m>=o&&m<c)?'open':'closed'):((m>=o||m<c)?'open':'closed')}
+function stNow(){var S=D.status;if(!S)return null;var t=Date.now();if(S.mode&&S.mode!=='auto'&&S.until>t)return S.mode;return stSched(S,t)}
+function stDraw(){var S=D.status,b=$('stbtn');if(!b)return;var st=stNow();if(!st){b.style.display='none';return}b.style.display='';b.className='stbtn '+st;b.lastChild.textContent=STX[st]}
+function stOpen(){var S=D.status,st=stNow();if(!st)return;var sh=$('stsheet');if(!sh){sh=document.createElement('div');sh.id='stsheet';document.body.appendChild(sh);sh.addEventListener('click',function(e){if(e.target===sh||e.target.getAttribute('data-x'))sh.className=''})}
+var im=S.imgs&&S.imgs[st],h=S.hours?'<p>ساعات العمل: '+esc(S.hours.open)+' - '+esc(S.hours.close)+'</p>':'';
+var u=(S.mode&&S.mode!=='auto'&&S.until>Date.now()&&st==='break')?'<p>نعود قريباً</p>':'';
+sh.innerHTML='<div class="stc">'+(im?'<img src="'+esc(im)+'" alt="">':'')+'<h3>'+STX[st]+' — '+esc(D.store.name)+'</h3>'+h+u+'</div>';sh.className='on'}
+if(D.status){$('stbtn').addEventListener('click',stOpen);stDraw();setInterval(stDraw,30000)}
 $('cartic').innerHTML=IC.cart;$('srchic').innerHTML=IC.srch;$('dplus').textContent='+';$('dminus').textContent='-';
 $('n-home').innerHTML=IC.home+'<span>الرئيسية</span>';$('n-new').innerHTML=IC.spark+'<span>جديدنا</span>';
 $('n-wa').innerHTML='<i>'+IC.wa+'</i>';$('n-cats').innerHTML=IC.grid+'<span>الأقسام</span>';
