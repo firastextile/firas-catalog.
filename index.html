@@ -166,6 +166,7 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 .pill.bad{background:var(--bad);color:#fff}
 .pill.new{background:#e0314b;color:#fff}
 .dprice{font-size:30px;font-weight:900;color:var(--goldd)}
+.vhint{margin-top:6px;font-size:12px;font-weight:700;color:#0f7a4d;background:#e7f7ef;border-radius:10px;padding:6px 10px}
 .nophoto{height:210px;background:linear-gradient(160deg,var(--teal),var(--teal2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--gold2);font-size:13px}
 .nophoto img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
 .dsec{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px}
@@ -277,7 +278,7 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 fetch("catalog.json?v="+Date.now()).then(function(r){if(!r.ok)throw new Error("load");return r.json()}).then(function(D){
 document.title=D.store.name||document.title;
 
-var depth=0,view='',cat='',flt='all',q='',imgRes=null,cart=[],cur=null,curAd=null,dIdx=0,dQty=1,R={},REC=null,ADS=[],bi=0,bpause=0,LS={d:null,t:0,busy:false,n:0,rot:0,key:''};
+var depth=0,view='',cat='',flt='all',q='',imgRes=null,cart=[],cur=null,curAd=null,dIdx=0,picked=false,dQty=1,R={},REC=null,ADS=[],bi=0,bpause=0,LS={d:null,t:0,busy:false,n:0,rot:0,key:''};
 var $=function(id){return document.getElementById(id)};
 var KEY='almakhzan_cart_'+location.pathname;
 var DAY=86400000;
@@ -408,50 +409,54 @@ function render(){
  $('rec').innerHTML=rec.map(card).join('');
  $('ctitle').textContent=imgRes?'نتائج البحث بالصورة':q?'نتائج البحث':cat?cat:flt==='new'?'جديدنا':flt==='stock'?'المتوفر':'الأصناف';
  $('grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty" style="grid-column:1/-1">لا توجد أصناف مطابقة</div>'}
-function totals(){var n=0,t=0;cart.forEach(function(l){var it=find(l.id);if(it){n+=l.qty;t+=l.qty*it.price}});return {n:n,t:t}}
+function unitOf(l,it){return l.p>0?l.p:it.price}
+function totals(){var n=0,t=0;cart.forEach(function(l){var it=find(l.id);if(it){n+=l.qty;t+=l.qty*unitOf(l,it)}});return {n:n,t:t}}
 function lockBody(){document.body.className=(view||$('drawer').className==='on')?'lock':''}
 function renderCart(){
  var s=totals();
  var b=document.querySelectorAll('.badge');Array.prototype.forEach.call(b,function(x){x.textContent=s.n;x.className='badge'+(s.n?' on':'')});
  $('lines').innerHTML=cart.length?cart.map(function(l,k){var it=find(l.id);var u=it.images[l.idx]||it.images[0];
   var det=[];if(l.color)det.push('اللون: '+esc(l.color));if(l.size)det.push('المقاس: '+esc(l.size));
-  return '<div class="line">'+(u?'<img src="'+u+'" alt="">':'<div class="lph"></div>')+'<div class="li"><b>'+esc(it.name)+'</b>'+(det.length?'<small>'+det.join(' - ')+'</small>':'')+'<span class="lp">'+(it.price*l.qty)+' '+esc(D.store.currency)+'</span><div class="qrow"><button class="qb" data-q="-1" data-k="'+k+'">-</button><span class="qn">'+l.qty+'</span><button class="qb" data-q="1" data-k="'+k+'">+</button><button class="rm" data-rm="'+k+'">حذف</button></div></div></div>'}).join(''):'<div class="empty">السلة فارغة</div>';
+  return '<div class="line">'+(u?'<img src="'+u+'" alt="">':'<div class="lph"></div>')+'<div class="li"><b>'+esc(it.name)+'</b>'+(det.length?'<small>'+det.join(' - ')+'</small>':'')+'<span class="lp">'+(unitOf(l,it)*l.qty)+' '+esc(D.store.currency)+'</span><div class="qrow"><button class="qb" data-q="-1" data-k="'+k+'">-</button><span class="qn">'+l.qty+'</span><button class="qb" data-q="1" data-k="'+k+'">+</button><button class="rm" data-rm="'+k+'">حذف</button></div></div></div>'}).join(''):'<div class="empty">السلة فارغة</div>';
  $('ctot').textContent=s.t+' '+D.store.currency;
  if(!cart.length)$('drawer').className='';
  lockBody()}
-function pushCart(id,color,size,idx,qty){
- qty=qty||1;
- var ex=cart.filter(function(l){return l.id===id&&l.color===color&&l.size===size&&l.idx===idx})[0];
- if(ex)ex.qty+=qty;else cart.push({id:id,color:color,size:size,idx:idx,qty:qty});
+function pushCart(id,color,size,idx,qty,p){
+ qty=qty||1;p=p||0;
+ var ex=cart.filter(function(l){return l.id===id&&l.color===color&&l.size===size&&l.idx===idx&&(l.p||0)===p})[0];
+ if(ex)ex.qty+=qty;else cart.push({id:id,color:color,size:size,idx:idx,qty:qty,p:p});
  saveCart();renderCart();toast('تمت الإضافة للسلة ✓')}
 function addFromDetail(){
  var it=cur;if(!it)return;
  var c=$('dc'),s=$('ds');
  if(it.colors.length&&!(c&&c.value)){toast('اختر اللون أولاً');return}
  if(it.sizes.length&&!(s&&s.value)){toast('اختر المقاس أولاً');return}
- pushCart(it.id,c?c.value:'',s?s.value:'',dIdx,dQty)}
+ pushCart(it.id,c?c.value:'',s?s.value:'',dIdx,dQty,(picked&&it.vp&&it.vp[dIdx]>0)?it.vp[dIdx]:0)}
 function buildOrderUrl(){
  var cu=D.store.currency,total=0,out=['السلام عليكم، أريد طلب الأصناف التالية:',''];
- cart.forEach(function(l,n){var it=find(l.id);if(!it)return;var sub=it.price*l.qty;total+=sub;
+ cart.forEach(function(l,n){var it=find(l.id);if(!it)return;var sub=unitOf(l,it)*l.qty;total+=sub;
   var det=[];if(l.color)det.push('اللون: '+l.color);if(l.size)det.push('المقاس: '+l.size);
   out.push((n+1)+') '+it.name);
   if(det.length)out.push('   '+det.join(' - '));
-  out.push('   الكمية: '+l.qty+' × '+it.price+' '+cu+' = '+sub+' '+cu);
+  out.push('   الكمية: '+l.qty+' × '+unitOf(l,it)+' '+cu+' = '+sub+' '+cu);
   var u=absUrl(it.images[l.idx]||it.images[0]);if(u)out.push('   الصورة: '+u);
   out.push('')});
  out.push('الإجمالي: '+total+' '+cu);
  return 'https://wa.me/'+D.store.phone+'?text='+encodeURIComponent(out.join('\n'))}
 function stars(id){var m=myRate(id),h='';for(var k=1;k<=5;k++)h+='<button data-s="'+k+'" class="'+(k<=m?'on':'')+'" aria-label="'+k+'">★</button>';return h}
 function updRate(){if(!cur)return;var e=$('drate');if(e)e.innerHTML=ratingTxt(cur.id)}
+function hasVp(it){return !!(it.vp&&it.vp.some(function(x){return x>0}))}
+function priceHtml(it,k){var p=it.price,o=it.old;if(k>=0&&it.vp&&it.vp[k]>0){o=it.old||it.price;p=it.vp[k]}return p+' '+esc(D.store.currency)+(o?'<span class="dold">'+o+'</span>':'')}
+function updPrice(){var e=$('dprice');if(e&&cur)e.innerHTML=priceHtml(cur,picked?dIdx:-1);var h=$('vhint');if(h&&picked&&cur&&cur.vp&&cur.vp[dIdx]>0)h.style.display='none';else if(h)h.style.display=''}
 function openItem(id,push){
- var it=find(id);if(!it)return;cur=it;curAd=null;view='item';dIdx=0;dQty=1;hit('view',id);
+ var it=find(id);if(!it)return;cur=it;curAd=null;view='item';dIdx=0;dQty=1;picked=false;hit('view',id);
  var g=it.images.length?it.images.map(function(u){return '<img src="'+u+'" alt="'+esc(it.name)+'">'}).join(''):'<div class="noimg">بدون صورة</div>';
  var th=it.images.length>1?'<div class="thumbs" id="thumbs">'+it.images.map(function(u,k){return '<img data-t="'+k+'" class="'+(k?'':'on')+(it.outs&&it.outs.indexOf(k)>-1?' x':'')+'" src="'+u+'" alt="">'}).join('')+'</div>':'';
  var top=it.images.length?'<div class="gal" id="dgal">'+g+'</div>':'<div class="nophoto">'+(D.store.logo?'<img src="'+D.store.logo+'" alt="">':'')+'<span>بدون صورة</span></div>';
  var h='<div class="dv"><div class="dph">'+top+'<button class="dback" id="back" aria-label="رجوع">'+IC.back+'</button><button class="dshare" id="dshare" aria-label="مشاركة">'+IC.share+'</button>'+(it.images.length>1?'<span class="count" id="dcount">1/'+it.images.length+'</span>':'')+'<span class="outb'+(it.outs&&it.outs.indexOf(0)>-1?' on':'')+'" id="outb">نفذ</span>'+th+'</div>'+
   '<div class="dsheet"><div class="dtop"><div class="dname">'+esc(it.name)+'</div><div class="drate" id="drate">'+ratingTxt(it.id)+'</div></div>'+
   '<div class="chiprow"><span class="pill cat">'+esc(it.cat)+'</span><span class="pill '+(it.inStock?'ok':'bad')+'">'+(it.inStock?'✓ متوفر':'نفد')+'</span>'+(isNew(it)?'<span class="pill new">جديد</span>':'')+(it.old?'<span class="pill new">خصم</span>':'')+'</div>'+
-  '<div class="dprice">'+money(it)+(it.old?'<span class="dold">'+it.old+'</span>':'')+'</div>';
+  '<div class="dprice" id="dprice">'+priceHtml(it,-1)+'</div>'+(hasVp(it)?'<div class="vhint" id="vhint">🏷️ بعض الألوان لها سعر خاص: اسحب الصور أو اختر اللون لتعرف سعره</div>':'');
  if(it.desc)h+='<div class="dsec"><h4>تفاصيل المنتج</h4><p>'+esc(it.desc)+'</p></div>';
  if(it.inStock&&it.colors.length)h+='<select id="dc"><option value="">اختر اللون</option>'+it.colors.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select>';
  if(it.inStock&&it.sizes.length)h+='<select id="ds"><option value="">اختر المقاس</option>'+it.sizes.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select>';
@@ -533,7 +538,7 @@ $('detail').addEventListener('click',function(e){var t=e.target;
  var k=t.getAttribute('data-t');if(k!==null){var g=$('dgal');g.scrollTo({left:-(+k)*g.clientWidth*(getComputedStyle(g).direction==='rtl'?1:-1),behavior:'smooth'});return}
  var s=t.getAttribute('data-s');if(s!==null&&cur){var n=+s;setMyRate(cur.id,n);hit('rate',cur.id,n);$('stars').innerHTML=stars(cur.id);toast('شكراً لتقييمك ★');setTimeout(loadRatings,2500);return}
  onGrid(e)});
-$('detail').addEventListener('scroll',function(e){var el=e.target;if(!el||el.id!=='dgal')return;var n=el.children.length,w=el.clientWidth||1,k=Math.min(n-1,Math.max(0,Math.round(Math.abs(el.scrollLeft)/w)));dIdx=k;var c=$('dcount');if(c)c.textContent=(k+1)+'/'+n;var ou=(cur&&cur.outs)||[];var ob=$('outb');if(ob)ob.className='outb'+(ou.indexOf(k)>-1?' on':'');var ts=$('thumbs');if(ts)Array.prototype.forEach.call(ts.children,function(x,j){x.className=(j===k?'on':'')+(ou.indexOf(j)>-1?' x':'')})},true);
+$('detail').addEventListener('scroll',function(e){var el=e.target;if(!el||el.id!=='dgal')return;var n=el.children.length,w=el.clientWidth||1,k=Math.min(n-1,Math.max(0,Math.round(Math.abs(el.scrollLeft)/w)));dIdx=k;picked=true;updPrice();var c=$('dcount');if(c)c.textContent=(k+1)+'/'+n;var ou=(cur&&cur.outs)||[];var ob=$('outb');if(ob)ob.className='outb'+(ou.indexOf(k)>-1?' on':'');var ts=$('thumbs');if(ts)Array.prototype.forEach.call(ts.children,function(x,j){x.className=(j===k?'on':'')+(ou.indexOf(j)>-1?' x':'')})},true);
 $('dbuy').addEventListener('click',function(e){var t=e.target;
  if(t.id==='dminus'){dQty=Math.max(1,dQty-1);$('dqn').textContent=dQty;return}
  if(t.id==='dplus'){dQty=Math.min(99,dQty+1);$('dqn').textContent=dQty;return}
