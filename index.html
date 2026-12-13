@@ -639,6 +639,9 @@ $('wov').addEventListener('click',function(e){var t=e.target;if(t===$('wov')||(t
 }).catch(function(){document.getElementById("grid").innerHTML="<div class=\"empty\" style=\"grid-column:1/-1\">تعذر تحميل الكتالوج، حاول لاحقاً</div>"});
 </script>
 <script>
+(function(){var h=0;document.addEventListener("visibilitychange",function(){if(document.hidden){h=Date.now()}else if(h&&Date.now()-h>120000){h=0;location.reload()}})})();
+</script>
+<script>
 (function(){
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
 function later(fn){var n=0,t=setInterval(function(){if(window.__fxHit){clearInterval(t);fn(window.__fxHit)}else if(++n>40)clearInterval(t)},300)}
