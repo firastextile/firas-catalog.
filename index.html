@@ -259,13 +259,10 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 #stsheet img{width:100%;display:block;max-height:60vh;object-fit:cover}#stsheet h3{margin:12px 10px 4px;font-size:20px}#stsheet p{margin:2px 10px;color:#555;font-size:14px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:rgba(6,42,44,.95);color:var(--gold2);padding:9px 18px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
 #toast.on{opacity:1}
-#wsheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:75;display:none;align-items:center;justify-content:center;padding:18px}
-#wsheet.on{display:flex}#wsheet .wc{background:var(--bg);border-radius:20px;max-width:360px;width:100%;padding:16px;text-align:center;position:relative}
-#wsheet h3{font-size:21px;font-weight:900;color:var(--teal);margin:2px 0 10px}#wsheet .wg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-#wsheet .wi{position:relative;border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:3/4}#wsheet .wi img{width:100%;height:100%;object-fit:cover;display:block}
-#wsheet .wi b{position:absolute;bottom:4px;left:4px;background:var(--teal);color:var(--gold2);font-size:12px;padding:2px 8px;border-radius:999px}
-#wsheet .wb{display:block;width:100%;border:0;background:var(--teal);color:var(--gold2);font:inherit;font-weight:800;font-size:15px;padding:12px;border-radius:12px;cursor:pointer}
-#wsheet .wx{position:absolute;top:8px;left:10px;border:0;background:none;font-size:24px;color:var(--muted);cursor:pointer}
+#wsheet{position:fixed;inset:0;background:#062a2c;z-index:75;display:none;align-items:center;justify-content:center;touch-action:none;overflow:hidden}
+#wsheet.on{display:flex}#wsheet img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;display:block;transition:transform .28s ease,opacity .28s ease}
+#wsheet .wh{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
+#wsheet .wn{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;pointer-events:none}
 
 </style>
 </head>
@@ -407,12 +404,20 @@ function shareOffers(){
  window.location.href='https://wa.me/?text='+encodeURIComponent(txt+'\n'+u)}
 function goOffers(){if(view)closeDetailKeep();setTimeout(function(){var e=$('offsec');if(e&&e.style.display!=='none')e.scrollIntoView({behavior:'smooth',block:'start'})},350)}
 function welcome(){
- try{var l=offers();if(!l.length||/[#&](a|i)=|[#&]ads|[#&]offers/.test(location.hash||''))return;
- var k='almakhzan_w_'+location.pathname,d=new Date().toDateString();if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);
- setTimeout(function(){var sh=document.createElement('div');sh.id='wsheet';
-  sh.innerHTML='<div class="wc"><button class="wx" data-x="1" aria-label="إغلاق">×</button><h3>🔥 عروض اليوم</h3><div class="wg">'+l.slice(0,4).map(function(i){return '<div class="wi"><img src="'+esc(i.images[0])+'" alt=""><b>'+i.price+' '+esc(D.store.currency)+'</b></div>'}).join('')+'</div><button class="wb" data-go="1">تصفح العروض</button></div>';
-  document.body.appendChild(sh);sh.className='on';
-  sh.addEventListener('click',function(e){var t=e.target;if(t===sh||t.getAttribute('data-x')){sh.className=''}else if(t.getAttribute('data-go')){sh.className='';goOffers()}})},1400)}catch(e){}}
+ try{var L=D.offers&&D.offers.imgs;if(!L||!L.length||/[#&](a|i)=|[#&]ads|[#&]offers/.test(location.hash||''))return;
+ if(sessionStorage.getItem('almakhzan_w'))return;sessionStorage.setItem('almakhzan_w','1');
+ var sh=document.createElement('div');sh.id='wsheet';sh.innerHTML='<img alt=""><div class="wn"></div><div class="wh"></div>';document.body.appendChild(sh);
+ var im=sh.firstChild,wn=sh.children[1],wh=sh.children[2],k=0,y0=0,t0=0,busy=false;
+ L.forEach(function(u){var p=new Image();p.src=u});
+ function show(){im.src=L[k];wn.textContent=L.length>1?(k+1)+' / '+L.length:'';wn.style.display=L.length>1?'':'none';wh.textContent=(k<L.length-1?'اسحب للأعلى للمزيد':'اسحب للأعلى أو اضغط لدخول المتجر')}
+ function close(){sh.className='';document.body.style.overflow='';setTimeout(function(){if(sh.parentNode)sh.parentNode.removeChild(sh)},50)}
+ function next(){if(busy)return;if(k>=L.length-1){close();return}busy=true;im.style.transform='translateY(-100%)';im.style.opacity='0';setTimeout(function(){k++;im.style.transition='none';im.style.transform='translateY(100%)';show();void im.offsetWidth;im.style.transition='';im.style.transform='';im.style.opacity='1';setTimeout(function(){busy=false},300)},280)}
+ sh.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+ sh.addEventListener('touchend',function(e){e.preventDefault();var dy=(e.changedTouches[0].clientY)-y0;if(dy<-45){next()}else if(Math.abs(dy)<10){close()}},{passive:false});
+ sh.addEventListener('click',function(e){if(!('ontouchstart' in window))close()});
+ sh.addEventListener('wheel',function(e){if(e.deltaY>10)next()},{passive:true});
+ show();document.body.style.overflow='hidden';
+ setTimeout(function(){sh.className='on'},900)}catch(e){}}
 function renderCats(){
  var h='';cats().forEach(function(c){var it=newest(D.items.filter(function(x){return x.cat===c&&x.images.length}))[0];
   h+='<button class="cat'+(c===cat?' on':'')+'" data-c="'+esc(c)+'"><div class="cc">'+(it?'<img loading="lazy" src="'+it.images[0]+'" alt="">':esc(c.charAt(0)))+'</div><span>'+esc(c)+'</span></button>'});
