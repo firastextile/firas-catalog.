@@ -15,7 +15,7 @@
 <style>
 
 html,body{max-width:100%;overflow-x:clip}
-.hdr h1{min-width:0}
+.hdr h1{min-width:0;overflow:hidden}.stbtn{flex:none}
 @media(max-width:480px){.hdr{gap:6px;padding:8px 10px}.hdr .logo{width:42px;height:42px}.hdr h1{font-size:17px}.ibtn{width:40px;height:40px}.ibtn svg{width:20px;height:20px}.stbtn{padding:4px 8px;font-size:11px;gap:4px}}
 :root{--bg:#fbf6ea;--bg2:#f1e7cf;--text:#0c2f31;--muted:#6b7a76;--line:#e6dcc3;--teal:#0c4448;--teal2:#062a2c;--gold:#c9a341;--gold2:#f3df9a;--goldd:#8a6d1c;--ok:#0f9d6c;--bad:#be123c}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -283,7 +283,7 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 </head>
 <body>
 
-<div class="hdrw"><div class="hdr"><img id="logo" class="logo" alt="" style="visibility:hidden"><h1 id="sname"></h1><button id="stbtn" class="stbtn" style="display:none" aria-label="حالة المتجر"><i></i><span></span></button><button id="hbrw" class="ibtn" aria-label="تصفح"><span id="brwic"></span></button><button id="hsrch" class="ibtn" aria-label="بحث"><span id="srchic"></span></button><button id="hcart" class="ibtn" aria-label="السلة"><span id="cartic"></span><b class="badge"></b></button></div>
+<div class="hdrw"><div class="hdr"><img id="logo" class="logo" alt="" style="visibility:hidden"><h1 id="sname"></h1><button id="stbtn" class="stbtn" style="display:none" aria-label="حالة المتجر"><i></i><span></span></button><button id="hsrch" class="ibtn" aria-label="بحث"><span id="srchic"></span></button><button id="hcart" class="ibtn" aria-label="السلة"><span id="cartic"></span><b class="badge"></b></button></div>
 <div id="sbarw" class="sbarw"><div class="sbar"><input id="q" type="search" placeholder="ابحث عن صنف..."></div></div></div>
 <div class="wrap">
 <div id="bansec" class="sec" style="margin-top:4px;display:none"><div class="ban"><div id="bs" class="bs"></div></div><div id="dots" class="tsq"></div></div>
@@ -619,7 +619,7 @@ $('rec').addEventListener('click',onGrid);
 $('bs').addEventListener('click',onGrid);
 $('adrow').addEventListener('click',onGrid);
 $('offrow').addEventListener('click',onGrid);
-$('hbrw').addEventListener('click',brOpen);$('brx').addEventListener('click',brClose);$('brs').addEventListener('click',brClick);
+$('brx').addEventListener('click',brClose);$('brs').addEventListener('click',brClick);
 $('brs').addEventListener('scroll',function(){var e=$('brs');brLazy(Math.round(e.scrollTop/(e.clientHeight||1)))},{passive:true});
 $('offsh').addEventListener('click',function(e){e.preventDefault();shareOffers()});
 $('abuy').addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#aorder'))adOrder()});
@@ -663,7 +663,7 @@ var im=S.imgs&&S.imgs[st],h=S.hours?'<p>ساعات العمل: '+esc(S.hours.ope
 var u=(S.mode&&S.mode!=='auto'&&S.until>Date.now()&&st==='break')?'<p>نعود قريباً</p>':'';
 sh.innerHTML='<div class="stc">'+(im?'<img src="'+esc(im)+'" alt="">':'')+'<h3>'+STX[st]+' — '+esc(D.store.name)+'</h3>'+h+u+'</div>';sh.className='on'}
 if(D.status){$('stbtn').addEventListener('click',stOpen);stDraw();setInterval(stDraw,30000)}
-$('brwic').innerHTML=IC.smile;$('cartic').innerHTML=IC.cart;$('srchic').innerHTML=IC.srch;$('dplus').textContent='+';$('dminus').textContent='-';
+$('cartic').innerHTML=IC.cart;$('srchic').innerHTML=IC.srch;$('dplus').textContent='+';$('dminus').textContent='-';
 $('n-home').innerHTML=IC.home+'<span>الرئيسية</span>';$('n-new').innerHTML=IC.spark+'<span>جديدنا</span>';
 $('n-wa').innerHTML='<i>'+IC.wa+'</i>';$('n-cats').innerHTML=IC.grid+'<span>الأقسام</span>';
 $('n-cart').innerHTML=IC.cart+'<span>السلة</span><b class="badge"></b>';
