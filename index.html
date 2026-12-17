@@ -14,6 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 
+html,body{max-width:100%;overflow-x:clip}
+.hdr h1{min-width:0}
+@media(max-width:480px){.hdr{gap:6px;padding:8px 10px}.hdr .logo{width:42px;height:42px}.hdr h1{font-size:17px}.ibtn{width:40px;height:40px}.ibtn svg{width:20px;height:20px}.stbtn{padding:4px 8px;font-size:11px;gap:4px}}
 :root{--bg:#fbf6ea;--bg2:#f1e7cf;--text:#0c2f31;--muted:#6b7a76;--line:#e6dcc3;--teal:#0c4448;--teal2:#062a2c;--gold:#c9a341;--gold2:#f3df9a;--goldd:#8a6d1c;--ok:#0f9d6c;--bad:#be123c}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{color-scheme:light}
@@ -665,7 +668,7 @@ $('n-home').innerHTML=IC.home+'<span>الرئيسية</span>';$('n-new').innerHT
 $('n-wa').innerHTML='<i>'+IC.wa+'</i>';$('n-cats').innerHTML=IC.grid+'<span>الأقسام</span>';
 $('n-cart').innerHTML=IC.cart+'<span>السلة</span><b class="badge"></b>';
 ADS=(D.ads||[]).filter(adOk);
-loadCart();renderChips();renderCats();render();renderCart();fromHash();welcome();
+loadCart();renderChips();renderCats();render();renderCart();fromHash();
 try{if(D.api&&!sessionStorage.getItem('almakhzan_opened')){sessionStorage.setItem('almakhzan_opened','1');hit('open')}}catch(e){hit('open')}
 loadRatings();
 
