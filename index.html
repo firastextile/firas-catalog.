@@ -515,7 +515,7 @@ function pushCart(id,color,size,idx,qty,p){
 function addFromDetail(){
  var it=cur;if(!it)return;
  var c=$('dc'),s=$('ds');
- if(it.colors.length&&!(c&&c.value)){toast('اختر اللون أولاً');return}
+ if(it.colors.length&&!(c&&c.value)){toast('اختر اللون أو المقاس أولاً');return}
  if(it.sizes.length&&!(s&&s.value)){toast('اختر المقاس أولاً');return}
  pushCart(it.id,c?c.value:'',s?s.value:'',dIdx,dQty,(picked&&it.vp&&it.vp[dIdx]>0)?it.vp[dIdx]:0)}
 function buildOrderUrl(){
@@ -544,7 +544,7 @@ function openItem(id,push){
   '<div class="chiprow"><span class="pill cat">'+esc(it.cat)+'</span><span class="pill '+(it.inStock?'ok':'bad')+'">'+(it.inStock?'✓ متوفر':'نفد')+'</span>'+(isNew(it)?'<span class="pill new">جديد</span>':'')+(it.old?'<span class="pill new">خصم</span>':'')+'</div>'+
   '<div class="dprice" id="dprice">'+priceHtml(it,-1)+'</div>'+(hasVp(it)?'<div class="vhint" id="vhint">🏷️ بعض الألوان لها سعر خاص: اسحب الصور أو اختر اللون لتعرف سعره</div>':'');
  if(it.desc)h+='<div class="dsec"><h4>تفاصيل المنتج</h4><p>'+esc(it.desc)+'</p></div>';
- if(it.inStock&&it.colors.length)h+='<select id="dc"><option value="">اختر اللون</option>'+it.colors.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select>';
+ if(it.inStock&&it.colors.length)h+='<select id="dc"><option value="">اختر اللون / المقاس</option>'+it.colors.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select>';
  if(it.inStock&&it.sizes.length)h+='<select id="ds"><option value="">اختر المقاس</option>'+it.sizes.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select>';
  if(D.api)h+='<div class="rbox"><b>قيّم هذا الصنف</b><div class="stars" id="stars">'+stars(it.id)+'</div></div>';
  h+='</div>';
