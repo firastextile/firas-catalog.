@@ -138,6 +138,8 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 .rm{margin-right:auto;border:0;background:transparent;color:var(--bad);font-size:13px;font-weight:700;cursor:pointer}
 .sh-f{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .promo{display:none;align-items:center;justify-content:space-between;gap:8px;margin:8px 14px 0;padding:9px 12px;border-radius:14px;background:#e7f7ef;border:1.5px solid #9ad8b8;color:#0f7a4d;font-weight:800;font-size:13px;line-height:1.5}
+.cast{display:flex;align-items:center;gap:10px;margin:8px 14px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#1b2a4a,#3b2a5c);color:#fff;text-decoration:none;font-weight:800;font-size:14px;line-height:1.4}
+.cast b{font-size:26px}.cast small{display:block;font-weight:600;font-size:11.5px;opacity:.85}.cast i{margin-right:auto;font-style:normal;background:#ffd34d;color:#2a1a00;border-radius:999px;padding:6px 12px;font-size:12px}
 .promo button{flex:none;border:0;border-radius:999px;background:#0b3d36;color:#ffe08a;font:800 12px Cairo,sans-serif;padding:7px 12px;cursor:pointer}
 #ordv{display:none;position:fixed;inset:0;z-index:95;background:var(--bg);overflow:auto;padding:14px 14px 40px}
 #ordv.on{display:block}
@@ -305,7 +307,7 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 
 <div class="hdrw"><div class="hdr"><img id="logo" class="logo" alt="" style="visibility:hidden"><h1 id="sname"></h1><button id="stbtn" class="stbtn" style="display:none" aria-label="حالة المتجر"><i></i><span></span></button><button id="hsrch" class="ibtn" aria-label="بحث"><span id="srchic"></span></button><button id="hcart" class="ibtn" aria-label="السلة"><span id="cartic"></span><b class="badge"></b></button></div>
 <div id="sbarw" class="sbarw"><div class="sbar"><input id="q" type="search" placeholder="ابحث عن صنف..."></div></div></div>
-<div id="ny" class="ny"></div><div id="promo" class="promo"></div>
+<div id="ny" class="ny"></div><div id="promo" class="promo"></div><div id="cast"></div>
 <div class="wrap">
 <div id="bansec" class="sec" style="margin-top:4px;display:none"><div class="ban"><div id="bs" class="bs"></div></div><div id="dots" class="tsq"></div></div>
 <div id="offsec" class="sec" style="display:none"><div class="sh"><h3>🔥 عروض وخصومات</h3><a id="offsh" href="#">مشاركة</a></div><div id="offrow" class="rec"></div></div>
@@ -688,11 +690,12 @@ ADS=(D.ads||[]).filter(adOk);
 loadCart();renderChips();renderCats();render();renderCart();fromHash();
 try{if(D.api&&!sessionStorage.getItem('almakhzan_opened')){sessionStorage.setItem('almakhzan_opened','1');hit('open')}}catch(e){hit('open')}
 loadRatings();
+function castleCard(){var u=D.castle;if(!u||!/^https:\/\//.test(u))return;var e=$('cast');if(!e)return;e.innerHTML='<a class="cast" href="'+esc(u)+'" target="_blank" rel="noopener"><b>🏰</b><span>تحدي القلعة<small>العب مع أخيك أو صديقك وادخل لوحة الشرف — تسلية بدون جوائز</small></span><i>العب</i></a>'}
 function nyInit(){var e=$('ny');if(!e||Date.now()>Date.UTC(2027,0,16))return;
  e.innerHTML='<i>🎆</i> <b>كل عام وأنتم بخير — أهلاً 2027</b> <i>🎉</i>';e.style.display='block';
  var f=['❄','❅','✦','❆'],h='';for(var k=0;k<14;k++)h+='<span class="snow" style="left:'+(k*7+Math.round(Math.random()*5))+'%;font-size:'+(11+k%4*4)+'px;animation-duration:'+(9+k%5*2)+'s;animation-delay:-'+(k*1.7)+'s;opacity:'+(.45+k%3*.2)+'">'+f[k%4]+'</span>';
  var w=document.createElement('div');w.setAttribute('aria-hidden','true');w.innerHTML=h;document.body.appendChild(w)}
-nyInit();dsPeek();promo();
+nyInit();dsPeek();promo();castleCard();
 
 function wapi(act,pr){var u=D.api+(D.api.indexOf('?')<0?'?':'&')+'action='+act;for(var k in pr)u+='&'+k+'='+encodeURIComponent(pr[k]);return fetch(u).then(function(r){return r.json()})}
 
