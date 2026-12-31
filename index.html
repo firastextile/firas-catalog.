@@ -24,11 +24,11 @@ body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;back
 body.lock{overflow:hidden}
 button{font-family:inherit}
 .hdrw{position:sticky;top:0;z-index:10;background:rgba(251,246,234,.97);border-bottom:1px solid var(--line)}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top,0px)) 14px 10px}
 .sbarw{display:none;padding:0 14px 10px}
 .sbarw.on{display:block}
 .hdr .logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);background:var(--teal2);flex:none}
-.hdr h1{flex:1;text-align:center;font-size:20px;font-weight:800;color:var(--teal);line-height:1.25}
+.hdr h1{flex:1;text-align:center;font-size:23px;font-weight:800;color:var(--teal);line-height:1.25}
 .ibtn{position:relative;flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ibtn svg{width:22px;height:22px}
 .badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:#e0314b;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 5px}
@@ -69,7 +69,7 @@ button{font-family:inherit}
 .sec{margin-top:18px}
 .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .sh h3{font-size:19px;font-weight:900;color:var(--teal);border-right:5px solid var(--gold);padding-right:10px;line-height:1.2}
-.sh a{font-size:13px;font-weight:700;color:var(--goldd);cursor:pointer;text-decoration:none}
+.sh a{font-size:15px;font-weight:700;color:var(--goldd);cursor:pointer;text-decoration:none}
 .cats{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:none;width:78px;text-align:center;cursor:pointer;background:none;border:0;color:var(--teal)}
@@ -79,7 +79,7 @@ button{font-family:inherit}
 .cat span{display:block;font-size:13px;font-weight:800;line-height:1.3}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:2px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;padding:7px 20px;font-size:14px;font-weight:800;cursor:pointer}
+.chip{flex:none;border:2px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;padding:8px 20px;font-size:16px;font-weight:800;cursor:pointer}
 .chip.on{background:var(--teal);border-color:var(--teal);color:var(--gold2)}
 .rec{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
 .rec::-webkit-scrollbar{display:none}
@@ -92,16 +92,16 @@ button{font-family:inherit}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .out .ph img{filter:grayscale(1);opacity:.5}
 .noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb3ae;font-size:13px}
-.tag{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px;color:#fff;z-index:2}
+.tag{position:absolute;top:10px;right:10px;font-size:14px;font-weight:800;padding:3px 12px;border-radius:999px;color:#fff;z-index:2}
 .tag.new{background:#e0314b}
 .tag.out{background:var(--bad)}
 .count{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 9px;border-radius:999px;z-index:2}
 .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
-.name{font-size:15px;font-weight:800;line-height:1.4;color:var(--teal);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sub{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:18px;flex-wrap:wrap}
+.name{font-size:17px;font-weight:800;line-height:1.4;color:var(--teal);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:18px;flex-wrap:wrap}
 .star{color:var(--gold);font-weight:800}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.price{display:inline-block;white-space:nowrap;color:var(--goldd);font-size:17px;font-weight:900}
+.price{display:inline-block;white-space:nowrap;color:var(--goldd);font-size:20px;font-weight:900}
 .plus{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--teal);color:var(--gold2);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .plus svg{width:19px;height:19px}
 .btn{display:block;text-align:center;text-decoration:none;background:#16a34a;color:#fff;font-weight:800;font-size:16px;padding:13px;border-radius:14px;border:0;cursor:pointer;width:100%}
@@ -111,9 +111,9 @@ button{font-family:inherit}
 .empty{text-align:center;color:var(--muted);padding:40px 0}
 .note{font-size:12px;color:var(--muted);text-align:center;margin:-2px 0 10px}
 select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--text);font:inherit;font-size:14px;padding:0 10px}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:70px;background:var(--teal);border-top:3px solid var(--gold);display:flex;align-items:stretch;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav button{position:relative;flex:1;border:0;background:transparent;color:var(--gold2);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
-.nav button svg{width:23px;height:23px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:78px;background:var(--teal);border-top:3px solid var(--gold);display:flex;align-items:stretch;justify-content:space-around;padding-bottom:max(env(safe-area-inset-bottom,0px),8px)}
+.nav button{position:relative;flex:1;border:0;background:transparent;color:var(--gold2);font-size:14px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.nav button svg{width:26px;height:26px}
 .nav button.on{background:rgba(255,255,255,.1)}
 .nav .wa{flex:none;width:76px;overflow:visible}
 .nav .wa i{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:#16a34a;color:#fff;margin-top:-34px;border:4px solid var(--bg);box-shadow:0 4px 12px rgba(0,0,0,.25)}
@@ -196,7 +196,7 @@ select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);ba
 .dname{font-size:26px;font-weight:900;color:var(--teal);line-height:1.3}
 .drate{flex:none;font-size:14px;font-weight:800;color:var(--goldd);padding-top:6px;white-space:nowrap}
 .chiprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{font-size:12px;font-weight:800;padding:4px 14px;border-radius:999px}
+.pill{font-size:14px;font-weight:800;padding:4px 14px;border-radius:999px}
 .pill.cat{background:var(--teal);color:var(--gold2)}
 .pill.ok{background:var(--ok);color:#fff}
 .pill.bad{background:var(--bad);color:#fff}
@@ -503,8 +503,8 @@ function render(){
  $('ctitle').textContent=imgRes?'نتائج البحث بالصورة':q?'نتائج البحث':cat?cat:flt==='new'?'جديدنا':flt==='stock'?'المتوفر':'الأصناف';
  $('grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty" style="grid-column:1/-1">لا توجد أصناف مطابقة</div>'}
 function unitOf(l,it){return l.p>0?l.p:it.price}
-function dsApp(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){return false}}
-function dsPct(){var d=D.disc;if(!d)return 0;if(TK>0&&TK>d.max)return 0;if(TK===0&&DL!==null&&DL<=0)return 0;return dsApp()?d.p2:d.p1}
+function dsApp(){try{return /FirasStoreApp/.test(navigator.userAgent)}catch(e){return false}}
+function dsPct(){return (dsApp()&&D.appDisc>0)?D.appDisc:0}
 function totals(){var n=0,t=0;cart.forEach(function(l){var it=find(l.id);if(it){n+=l.qty;t+=l.qty*unitOf(l,it)}});var p=dsPct(),off=Math.round(t*p/100);return {n:n,t:t,p:p,off:off,net:t-off}}
 function lockBody(){document.body.className=(view||$('drawer').className==='on')?'lock':''}
 function renderCart(){
@@ -513,7 +513,7 @@ function renderCart(){
  $('lines').innerHTML=cart.length?cart.map(function(l,k){var it=find(l.id);var u=it.images[l.idx]||it.images[0];
   var det=[];if(l.color)det.push('اللون: '+esc(l.color));if(l.size)det.push('المقاس: '+esc(l.size));
   return '<div class="line">'+(u?'<img src="'+u+'" alt="">':'<div class="lph"></div>')+'<div class="li"><b>'+esc(it.name)+'</b>'+(det.length?'<small>'+det.join(' - ')+'</small>':'')+'<span class="lp">'+(unitOf(l,it)*l.qty)+' '+esc(D.store.currency)+'</span><div class="qrow"><button class="qb" data-q="-1" data-k="'+k+'">-</button><span class="qn">'+l.qty+'</span><button class="qb" data-q="1" data-k="'+k+'">+</button><button class="rm" data-rm="'+k+'">حذف</button></div></div></div>'}).join(''):'<div class="empty">السلة فارغة</div>';
- var cd=$('cdisc');if(cd){cd.innerHTML=s.p>0?'<span>🎁 خصم '+s.p+'%'+(dsApp()?' (طلب من التطبيق)':' (أول '+D.disc.max+' مشترٍ)')+'</span><b>-'+s.off+' '+esc(D.store.currency)+'</b>':'';cd.style.display=s.p>0?'flex':'none'}
+ var cd=$('cdisc');if(cd){cd.innerHTML=s.p>0?'<span>🎁 خصم تطبيق المتجر '+s.p+'%</span><b>-'+s.off+' '+esc(D.store.currency)+'</b>':'';cd.style.display=s.p>0?'flex':'none'}
  $('ctot').textContent=s.net+' '+D.store.currency;
  if(!cart.length)$('drawer').className='';
  lockBody()}
@@ -539,9 +539,7 @@ function buildOrderUrl(){
   var det=[];if(l.color)det.push('اللون: '+l.color);if(l.size)det.push('المقاس: '+l.size);
   out.push((n+1)+') '+it.name+(det.length?' — '+det.join(' - '):'')+' — '+l.qty+' × '+unitOf(l,it)+' = '+sub+' '+cu)});
  out.push('');out.push('المجموع: '+s.t+' '+cu);
- if(D.disc){
-  if(s.p>0)out.push('🎁 خصم '+s.p+'% ('+(dsApp()?'طلب من التطبيق — ':'')+(TK>0?'المشتري رقم '+TK+' من أول '+D.disc.max:'أول '+D.disc.max+' مشترٍ، بانتظار تأكيد رقم الطلب')+'): -'+s.off+' '+cu);
-  else if(TK>D.disc.max)out.push('(انتهى عرض أول '+D.disc.max+' مشترٍ)')}
+ if(s.p>0)out.push('🎁 خصم تطبيق المتجر '+s.p+'%: -'+s.off+' '+cu);
  out.push('الإجمالي: '+s.net+' '+cu);
  var po={i:cart.map(function(l){return [l.id,l.idx,l.qty,l.color||'',l.size||'',l.p||0]}),n:TK,p:s.p,a:dsApp()?1:0};
  out.push('');out.push('📷 صور الطلب كاملة (رابط واحد): '+location.href.split('#')[0].split('?')[0]+'#o='+b64u(po));
@@ -551,11 +549,7 @@ function dsTicket(){return new Promise(function(res){
  var done=false,t=setTimeout(function(){if(!done){done=true;res()}},3500);
  fetch(D.disc.url+'/public/ticket?c='+encodeURIComponent(D.disc.c)+'&v='+encodeURIComponent(vid())).then(function(r){return r.json()}).then(function(j){if(done)return;done=true;clearTimeout(t);if(j&&j.ok){TK=j.n||0;DL=D.disc.max-j.count;renderCart()}res()}).catch(function(){if(!done){done=true;clearTimeout(t);res()}})})}
 function dsPeek(){if(!D.disc||!window.fetch)return;fetch(D.disc.url+'/public/ticket?c='+encodeURIComponent(D.disc.c)+'&peek=1').then(function(r){return r.json()}).then(function(j){if(j&&j.ok){DL=D.disc.max-j.count;renderCart();promo()}}).catch(function(){})}
-function promo(){var d=D.disc,e=$('promo');if(!d||!e)return;
- if(DL!==null&&DL<=0&&!TK){e.style.display='none';return}
- var left=DL!==null?' — تبقى <b>'+Math.max(0,DL)+'</b> من '+d.max:'';
- e.innerHTML=dsApp()?'<span>🎁 طلبك من التطبيق: خصم <b>'+d.p2+'%</b> لأول '+d.max+' مشترٍ'+left+'</span>':'<span>🎁 خصم <b>'+d.p1+'%</b> لأول '+d.max+' مشترٍ'+left+'</span><button id="pinst" type="button">حمّل التطبيق ← '+d.p2+'%</button>';
- e.style.display='flex';var b=$('pinst');if(b)b.onclick=function(){if(window.__fxInstall)window.__fxInstall()}}
+function promo(){var e=$('promo');if(!e)return;var p=dsPct();if(p>0){e.innerHTML='<span>🎁 خصم <b>'+p+'%</b> على طلباتك من التطبيق</span>';e.style.display='flex'}else e.style.display='none'}
 function showOrder(x){
  var po;try{po=b64d(x)}catch(e){toast('رابط الطلب غير صالح');return}
  var cu=esc(D.store.currency),t=0,h='<div class="ohd"><b>🧾 تفاصيل الطلب'+(po.n?' — المشتري رقم '+po.n:'')+'</b><button id="ox" type="button">المتجر ←</button></div>';
@@ -564,7 +558,7 @@ function showOrder(x){
   var det=[];if(r[3])det.push('اللون: '+esc(r[3]));if(r[4])det.push('المقاس: '+esc(r[4]));
   h+='<div class="oln">'+(u?'<img src="'+u+'" alt="">':'<div class="lph"></div>')+'<div class="li"><b>'+(k+1)+') '+esc(it.name)+'</b>'+(det.length?'<small>'+det.join(' - ')+'</small>':'')+'<span class="lp">'+r[2]+' × '+pr+' = '+sub+' '+cu+'</span></div></div>'});
  var off=Math.round(t*(po.p||0)/100);
- h+='<div class="otot"><div><span>المجموع</span><b>'+t+' '+cu+'</b></div>'+(po.p>0?'<div class="od"><span>🎁 خصم '+po.p+'%'+(po.a?' (من التطبيق)':'')+'</span><b>-'+off+' '+cu+'</b></div>':'')+'<div class="og"><span>الإجمالي</span><b>'+(t-off)+' '+cu+'</b></div></div>';
+ h+='<div class="otot"><div><span>المجموع</span><b>'+t+' '+cu+'</b></div>'+(po.p>0?'<div class="od"><span>🎁 خصم تطبيق المتجر '+po.p+'%</span><b>-'+off+' '+cu+'</b></div>':'')+'<div class="og"><span>الإجمالي</span><b>'+(t-off)+' '+cu+'</b></div></div>';
  var o=$('ordv');if(!o){o=document.createElement('div');o.id='ordv';document.body.appendChild(o)}
  o.innerHTML=h;o.className='on';document.body.className='lock';
  $('ox').onclick=function(){o.className='';document.body.className='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
